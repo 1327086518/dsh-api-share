@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "API Share",
+    "description": "Configure third-party OpenAI-compatible models once on computer A, start the relay service and generate a connection key; on computer B, paste that single key into the plugin to add all models automatically. Open the “API Share” button beside the chat composer: the computer A tab manages providers, port, advertised address and access keys; the computer B tab only needs the connection key, then can refresh models, set a default or disconnect. Upstream keys stay on computer A; a connection key is shown only once when generated. Computer A must keep DSH open, and public-internet use should go through an HTTPS reverse proxy."
+  }
+}

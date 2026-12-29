@@ -1,0 +1,4 @@
+- insert:
+    - id: api-share
+      name: dsh-api-share
+      config: {}

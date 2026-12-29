@@ -1,0 +1,55 @@
+{
+  "name": "dsh-api-share",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API 共享：A 机集中配置第三方 OpenAI 兼容模型并启动中转服务，签发连接 Key；B 机只粘贴连接 Key 就自动接入全部模型。",
+  "license": "MIT",
+  "author": "听雨",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1327086518/dsh-api-share.git"
+  },
+  "homepage": "https://github.com/1327086518/dsh-api-share#readme",
+  "bugs": {
+    "url": "https://github.com/1327086518/dsh-api-share/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "docs"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/keys.js && node --check lib/store.js && node --check lib/hub.js && node --check lib/remote.js && node --check test/keys.test.mjs && node --check test/hub.test.mjs && node --check test/remote.test.mjs && node --check test/host.test.mjs",
+    "test": "node --test test/keys.test.mjs test/hub.test.mjs test/remote.test.mjs test/host.test.mjs"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
